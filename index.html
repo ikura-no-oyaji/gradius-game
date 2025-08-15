@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gradius - 横スクロールシューティング</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+        
+        .game-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        canvas {
+            border: 2px solid #333;
+            background: linear-gradient(180deg, #001122 0%, #000033 50%, #001122 100%);
+        }
+        
+        .controls {
+            color: white;
+            text-align: center;
+            font-size: 14px;
+        }
+        
+        .score {
+            color: #00ff00;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .lives {
+            color: #ff4444;
+            font-size: 16px;
+        }
+        
+        .power-meter {
+            display: flex;
+            gap: 5px;
+            margin-top: 10px;
+        }
+        
+        .power-segment {
+            width: 30px;
+            height: 15px;
+            border: 1px solid #666;
+            background-color: #222;
+        }
+        
+        .power-segment.active {
+            background-color: #ff6600;
+        }
+        
+        .game-over {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: red;
+            font-size: 48px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px #000;
+            display: none;
+        }
+        
+        .start-screen {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            text-align: center;
+            font-size: 24px;
+        }
+        
+        .start-title {
+            font-size: 48px;
+            color: #00ffff;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px #000066;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <div class="start-screen" id="startScreen">
+            <div class="start-title">GRADIUS</div>
+            <div>SPACEキーを押してスタート</div>
+            <div style="font-size: 16px; margin-top: 20px; color: #aaa;">
+                移動: 矢印キー | 弾: SPACE | パワーアップ: ENTER
+            </div>
+        </div>
+        
+        <canvas id="gameCanvas" width="800" height="600" style="display: none;"></canvas>
+        
+        <div class="controls" id="gameUI" style="display: none;">
+            <div class="score">スコア: <span id="score">0</span></div>
+            <div class="lives">残機: <span id="lives">3</span></div>
+            <div>パワーメーター:</div>
+            <div class="power-meter" id="powerMeter">
+                <div class="power-segment"></div>
+                <div class="power-segment"></div>
+                <div class="power-segment"></div>
+                <div class="power-segment"></div>
+                <div class="power-segment"></div>
+                <div class="power-segment"></div>
+            </div>
+            <div style="margin-top: 10px; font-size: 12px;">
+                移動: ↑↓←→ | 弾: SPACE | パワーアップ: ENTER
+            </div>
+        </div>
+        
+        <div class="game-over" id="gameOver">
+            GAME OVER
+            <div style="font-size: 18px; margin-top: 20px;">
+                SPACEキーでリスタート
+            </div>
+        </div>
+    </div>
+
+    <script src="gradius.js"></script>
+</body>
+</html>
